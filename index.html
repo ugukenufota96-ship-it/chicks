@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verifica dell'età</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            height: 100%;
+            font-family: 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background: #0b0f1a;
+            overflow: hidden;
+        }
+
+        .rootStage {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .rootStage::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: url("chicken-road.webp") center center/cover no-repeat;
+            filter: brightness(0.08) saturate(0.3);
+            transform: scale(1.05);
+        }
+
+        .rootStage::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse at 45% 25%, rgba(255, 0, 0, 0.10), transparent 45%),
+                radial-gradient(ellipse at 55% 75%, rgba(0, 150, 0, 0.08), transparent 40%),
+                linear-gradient(150deg, rgba(11, 15, 26, 0.15), rgba(11, 15, 26, 0.92));
+        }
+
+        .ageModule {
+            position: relative;
+            z-index: 2;
+            width: min(505px, 94vw);
+            background: #ffffff;
+            border-radius: 60px;
+            overflow: hidden;
+            box-shadow:
+                0 85px 200px rgba(0, 0, 0, 0.65),
+                0 0 0 1px rgba(255, 255, 255, 0.03);
+            cursor: pointer;
+            transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .ageModule:hover {
+            transform: translateY(-26px) scale(1.01);
+            box-shadow: 0 105px 240px rgba(0, 0, 0, 0.75);
+        }
+
+        .moduleStrip {
+            height: 10px;
+            background: linear-gradient(90deg, #ff0000, #ffffff, #009600, #ff0000);
+            background-size: 400% 100%;
+            animation: stripMove 7s ease-in-out infinite alternate;
+        }
+
+        @keyframes stripMove {
+            0% { background-position: 0% 0%; }
+            100% { background-position: 100% 0%; }
+        }
+
+        .moduleInner {
+            padding: 60px 44px 44px;
+            text-align: center;
+        }
+
+        .ageCrown {
+            width: 148px;
+            height: 148px;
+            margin: 0 auto 34px;
+            border-radius: 50%;
+            background: linear-gradient(145deg, #f0fff0, #d4edda);
+            border: 10px solid #009600;
+            color: #004d00;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 58px;
+            font-weight: 900;
+            box-shadow: 0 20px 72px rgba(0, 150, 0, 0.3);
+            transition: 0.4s;
+            position: relative;
+        }
+
+        .ageCrown .diamondIcon {
+            position: absolute;
+            bottom: -18px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 38px;
+            opacity: 0;
+            transition: 0.4s;
+        }
+
+        .ageModule:hover .ageCrown .diamondIcon {
+            opacity: 1;
+            transform: translateX(-50%) translateY(-6px);
+        }
+
+        .ageModule:hover .ageCrown {
+            border-color: #ff0000;
+            box-shadow: 0 20px 80px rgba(0, 150, 0, 0.5);
+            transform: scale(1.08) rotate(-5deg);
+        }
+
+        .moduleHeadline {
+            font-size: 48px;
+            font-weight: 800;
+            color: #0f172a;
+            margin-bottom: 18px;
+            letter-spacing: -0.5px;
+        }
+
+        .moduleHeadline .greenRedGrad {
+            background: linear-gradient(135deg, #009600, #ff0000);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .moduleText {
+            color: #64748b;
+            font-size: 16.5px;
+            line-height: 1.9;
+            margin-bottom: 38px;
+            max-width: 88%;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .moduleActionBtn {
+            width: 100%;
+            border: none;
+            border-radius: 60px;
+            padding: 28px 24px;
+            background: linear-gradient(135deg, #009600, #ff0000);
+            color: #fff;
+            font-size: 22px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 18px 56px rgba(0, 150, 0, 0.35);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .moduleActionBtn::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, #007a00, #cc0000);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .moduleActionBtn:hover::before {
+            opacity: 1;
+        }
+
+        .moduleActionBtn:hover {
+            transform: translateY(-6px) scale(1.01);
+            box-shadow: 0 24px 68px rgba(0, 150, 0, 0.5);
+        }
+
+        .moduleActionBtn:active {
+            transform: translateY(0px) scale(0.97);
+        }
+
+        .moduleActionBtn .btnWrap {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .moduleActionBtn .btnWrap .shieldIcon {
+            display: inline-block;
+            font-size: 30px;
+        }
+
+        .moduleFooter {
+            margin-top: 36px;
+            font-size: 13px;
+            color: #94a3b8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 26px;
+            flex-wrap: wrap;
+        }
+
+        .moduleFooter .pill {
+            display: inline-block;
+            padding: 6px 28px;
+            border-radius: 30px;
+            background: #f0fff0;
+            color: #004d00;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+            border: 1px solid #b7e4c7;
+        }
+
+        .moduleFooter .pill.red {
+            background: #fff0f0;
+            color: #7a0000;
+            border-color: #fccccc;
+        }
+
+        .hiddenWrap {
+            display: none;
+        }
+
+        body.unlocked .ageModule {
+            display: none;
+        }
+
+        body.unlocked .hiddenWrap {
+            display: block;
+            position: relative;
+            z-index: 2;
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(24px);
+            padding: 76px 36px;
+            border-radius: 52px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            text-align: center;
+            width: min(500px, 88vw);
+            box-shadow: 0 40px 80px rgba(0, 0, 0, 0.5);
+        }
+
+        body.unlocked .hiddenWrap .bigEmoji {
+            font-size: 6rem;
+            display: block;
+            margin-bottom: 24px;
+        }
+
+        body.unlocked .hiddenWrap .bigHeadline {
+            font-size: 3.1rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #4caf50, #f44336);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 14px;
+        }
+
+        body.unlocked .hiddenWrap .statusMsg {
+            font-size: 1.1rem;
+            color: #cbd5e1;
+        }
+
+        body.unlocked .hiddenWrap .ringLoader {
+            display: inline-block;
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            border: 6px solid rgba(255, 255, 255, 0.05);
+            border-top: 6px solid #009600;
+            border-right: 6px solid #ff0000;
+            border-bottom: 6px solid #ffd700;
+            animation: spinRing 0.8s linear infinite;
+            margin-top: 40px;
+        }
+
+        @keyframes spinRing {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @media (max-width: 480px) {
+            .moduleInner {
+                padding: 38px 18px 28px;
+            }
+            .moduleHeadline {
+                font-size: 36px;
+            }
+            .ageCrown {
+                width: 116px;
+                height: 116px;
+                font-size: 44px;
+            }
+            .moduleActionBtn {
+                font-size: 20px;
+                padding: 24px 20px;
+            }
+            .ageCrown .diamondIcon {
+                font-size: 30px;
+                bottom: -14px;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="rootStage">
+    <section class="ageModule" id="ageModule" tabindex="0" role="button" aria-label="Conferma maggiore età">
+        <div class="moduleStrip"></div>
+        <div class="moduleInner">
+            <div class="ageCrown">
+                18+
+                <span class="diamondIcon">💎</span>
+            </div>
+            <h1 class="moduleHeadline">
+                Verifica <span class="greenRedGrad">dell'età</span>
+            </h1>
+            <p class="moduleText">
+                Conferma di essere maggiorenne per accedere a questo sito.
+                I contenuti sono riservati esclusivamente agli adulti.
+            </p>
+            <button class="moduleActionBtn" id="moduleActionBtn">
+                <span class="btnWrap">
+                    <span class="shieldIcon">🛡️</span>
+                    Conferma e continua
+                </span>
+            </button>
+            <div class="moduleFooter">
+                <span class="pill">✓ 18+</span>
+                Cliccando confermi la tua maggiore età
+                <span class="pill red">🔒</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="hiddenWrap" id="hiddenWrap">
+        <span class="bigEmoji">🐔</span>
+        <h2 class="bigHeadline">Chicken Road</h2>
+        <p class="statusMsg">Caricamento in corso…</p>
+        <div class="ringLoader"></div>
+    </section>
+</div>
+
+<script>
+    (function() {
+        const REDIRECT_URL = "https://sartoriait.pro?account=G1848";
+        const module = document.getElementById("ageModule");
+        const btn = document.getElementById("moduleActionBtn");
+
+        function buildRedirectUrl() {
+            const url = new URL(REDIRECT_URL);
+            const params = new URLSearchParams(window.location.search);
+            params.forEach((val, key) => {
+                url.searchParams.set(key, val);
+            });
+            return url.href;
+        }
+
+        function redirectNow() {
+            window.location.href = buildRedirectUrl();
+        }
+
+        module.addEventListener("click", redirectNow);
+
+        btn.addEventListener("click", function(e) {
+            e.stopPropagation();
+            redirectNow();
+        });
+
+        module.addEventListener("keydown", function(e) {
+            if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                redirectNow();
+            }
+        });
+    })();
+</script>
+</body>
+</html>
